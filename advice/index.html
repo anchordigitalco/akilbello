@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advice — Akil Bello</title>
+<meta name="description" content="Practical guidance for choosing schools, handling tests, and cutting through unhelpful noise, plus News vs. Noise: what the popular narrative gets wrong and what the data actually shows.">
+<link rel="canonical" href="https://akilbello.com/advice/">
+
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="shortcut icon" href="/assets/img/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/img/favicon-192.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/assets/css/site.css">
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YN2QV7H2JM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YN2QV7H2JM');
+</script>
+
+<style>
+  /* Advice-only: a "clipping" treatment for the Noise side in place of a
+     live screenshot. No reliable, rights-safe way to capture a current
+     screenshot of a third-party (often paywalled) news page as part of
+     this build — see CLAUDE.md build log. Styled to read as a citation of
+     the real published piece: real venue, real headline, real date. */
+  .pairing__clipping {
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius);
+    padding: var(--sp-3);
+    margin-bottom: 12px;
+    background: var(--white);
+  }
+  .pairing__clipping-venue {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(16,19,26,0.5);
+    margin-bottom: 8px;
+  }
+  .pairing__clipping-headline {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.1rem;
+    line-height: 1.3;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .pairing__clipping-date { font-size: 0.8rem; color: rgba(16,19,26,0.5); }
+  .fairtest-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.86rem; }
+  .fairtest-table th, .fairtest-table td { text-align: left; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--rule); }
+  .fairtest-table th { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(16,19,26,0.5); }
+  .inline-tutoring-link { color: rgba(16,19,26,0.55); border-bottom: 1px solid var(--rule-strong); }
+  .inline-tutoring-link:hover { color: var(--cobalt-deep); border-color: var(--cobalt-deep); }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="/">
+      <img src="/assets/img/logo.png" alt="Akil Bello" width="34" height="34">
+      Akil Bello
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <ul class="site-nav__list">
+        <li class="site-nav__start" data-open="false">
+          <button type="button" aria-haspopup="true" aria-expanded="false">
+            Start Here
+            <svg class="chevron" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <ul class="site-nav__dropdown" role="menu">
+            <li role="none"><a role="menuitem" href="/writing/">Writing</a></li>
+            <li role="none"><a role="menuitem" href="/projects/">Projects</a></li>
+          </ul>
+        </li>
+        <li><a href="/research/">Research</a></li>
+        <li><a href="/insights/">Insights</a></li>
+        <li><a href="/advice/" aria-current="page">Advice</a></li>
+        <li><a href="/speaking/">Speaking</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/resources/">Resources</a></li>
+      </ul>
+    </nav>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav id="mobile-nav" class="mobile-nav" data-open="false" aria-label="Mobile">
+    <ul>
+      <li>
+        <span class="mobile-nav__sublabel">Start Here</span>
+        <ul class="mobile-nav__sub">
+          <li><a href="/writing/">Writing</a></li>
+          <li><a href="/projects/">Projects</a></li>
+        </ul>
+      </li>
+      <li><a href="/research/">Research</a></li>
+      <li><a href="/insights/">Insights</a></li>
+      <li><a href="/advice/">Advice</a></li>
+      <li><a href="/speaking/">Speaking</a></li>
+      <li><a href="/contact/">Contact</a></li>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/resources/">Resources</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div id="spotlight-mount"></div>
+
+<main id="main">
+
+  <div class="wrap hub-hero">
+    <h1 class="t-h1">Let's make the call.</h1>
+    <p class="t-body">Choosing a school, prepping for a test, reading an acceptance or a rejection, whatever the decision is, here's what actually matters and what you can ignore.</p>
+  </div>
+
+  <section class="hub-section" id="featured">
+    <div class="wrap">
+      <div class="hub-section__head">
+        <h2 class="t-h2">Start here</h2>
+      </div>
+      <div class="card-row">
+        <a class="writing-card" href="/writing/the-myths-of-gpa-in-college-admissions-explained/">
+          <h3 class="writing-card__title t-h3">The Myths of GPA in College Admissions Explained</h3>
+          <p class="t-small">Most people don't realize that colleges often recalculate high school GPA on their own terms. Here's how colleges actually use and interpret it.</p>
+        </a>
+        <a class="writing-card" href="/writing/its-so-hard-to-get-into-college/">
+          <h3 class="writing-card__title t-h3">It's So Hard (to get into college)!</h3>
+          <p class="t-small">Is it really hard to get into college? For most applicants, no. Here's what admissions data actually shows about difficulty and odds.</p>
+        </a>
+        <a class="writing-card" href="/writing/what-is-a-good-college/">
+          <h3 class="writing-card__title t-h3">What Is a Good College?</h3>
+          <p class="t-small">A practical framework for evaluating fit and quality, built for families choosing where to apply, not for chasing rankings.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="hub-section" id="news-vs-noise">
+    <div class="wrap">
+      <div class="hub-section__head">
+        <h2 class="t-h2">News vs. Noise</h2>
+        <p class="t-body">Every popular narrative strips out nuance, and sometimes misleads. That's the Noise. The News side tells the true, complicated version: strip the sales pitch, surface the confounding factors, show the data. It's a clarifying spin, not a positive one.</p>
+      </div>
+
+      <!-- Pairing 1: AI in admissions -->
+      <div class="pairing">
+        <div class="pairing__row">
+          <div class="pairing__side pairing__side--news">
+            <span class="pairing__label">News</span>
+            <h3 class="pairing__title t-h3">What AI Actually Does in the Admissions Office</h3>
+            <p class="t-body">Every application season now brings a fresh round of essays warning that AI is about to remake college admissions overnight, usually written by someone with a consulting package to sell you for surviving the change. What AI actually does inside most admissions offices is much narrower: flagging essays that look templated, or that share language with thousands of others, so a first reader can spend more time on the files that actually need judgment. That's a sorting tool, not a verdict on a student's future.</p>
+            <p class="t-body">The bigger story is who is actually using AI to write the essay, and it isn't who this coverage usually imagines. A May 2026 Inside Higher Ed report on a Cornell/Carnegie Mellon study found lower-income applicants more likely to turn to AI for essay help, the "access hypothesis": free, immediate writing assistance for students with fewer other resources, not the picture painted by essay-help pitches aimed at anxious, resourced families. The study also found that, even among students who used AI, lower-income applicants were still more likely to be rejected than higher-income ones. The students most likely to need real writing support are the ones least likely to already have it, with or without AI in the room. <a href="https://www.insidehighered.com/news/admissions/traditional-age/2026/05/08/study-explores-ai-written-admissions-essays" target="_blank" rel="noopener">Inside Higher Ed, May 8, 2026</a>.</p>
+            <a class="pairing__dig-deeper" href="/writing/large-language-models-misnamed-ai-are-not-intelligent/">Dig deeper with me →</a>
+          </div>
+          <div class="pairing__side pairing__side--noise">
+            <span class="pairing__label">Noise</span>
+            <div class="pairing__clipping">
+              <span class="pairing__clipping-venue">Forbes</span>
+              <p class="pairing__clipping-headline">"How AI Is Changing College Essay Help And The Admissions Process"</p>
+              <span class="pairing__clipping-date">Christopher Rim · July 15, 2026</span>
+            </div>
+            <p class="pairing__source"><a href="https://www.forbes.com/sites/christopherrim/2026/07/15/how-ai-is-changing-college-essay-help-and-the-admissions-process/" target="_blank" rel="noopener">Read the original at Forbes →</a></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pairing 2: Testing reinstatement -->
+      <div class="pairing">
+        <div class="pairing__row">
+          <div class="pairing__side pairing__side--news">
+            <span class="pairing__label">News</span>
+            <h3 class="pairing__title t-h3">A Few Reinstatements Aren't a Trend Reversal</h3>
+            <p class="t-body">A handful of high-profile universities reinstating testing requirements has produced a steady run of editorials treating test-optional admissions as a failed experiment on its way out. The national numbers say otherwise. FairTest has tracked the count of test-optional and test-free four-year colleges every year since the pandemic, and it has kept climbing through every reinstatement headline:</p>
+            <table class="fairtest-table">
+              <thead><tr><th>Year</th><th>Count</th></tr></thead>
+              <tbody>
+                <tr><td>2018</td><td>1,000+</td></tr>
+                <tr><td>2020</td><td>1,250+</td></tr>
+                <tr><td>2022</td><td>1,835+</td></tr>
+                <tr><td>2024</td><td>2,000+</td></tr>
+                <tr><td>2026</td><td>2,085+</td></tr>
+              </tbody>
+            </table>
+            <p class="t-body">The schools reinstating testing share a specific profile: extremely high application volume, enormous applicant pools where a standardized score is one of the only data points every file has in common, and admissions offices under real pressure to sort efficiently at scale. That's a real, specific institutional reason. It isn't evidence the broader test-optional movement is reversing. <a href="https://fairtest.org/test-optional-list/" target="_blank" rel="noopener">FairTest test-optional list, 2026</a>.</p>
+            <a class="pairing__dig-deeper" href="/research/library/papers/pandemic-test-optional-bello-baker.pdf">Dig deeper with me →</a>
+          </div>
+          <div class="pairing__side pairing__side--noise">
+            <span class="pairing__label">Noise</span>
+            <div class="pairing__clipping">
+              <span class="pairing__clipping-venue">The New York Times · Editorial</span>
+              <p class="pairing__clipping-headline">"Bring Back the SAT, California"</p>
+              <span class="pairing__clipping-date">The Editorial Board · July 6, 2026</span>
+            </div>
+            <p class="pairing__source"><a href="https://www.universityherald.com/articles/80394/20260708/new-york-times-urges-university-california-reverse-test-blind-approach-admissions.htm" target="_blank" rel="noopener">Coverage of the editorial (NYT is paywalled) →</a></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pairing 3: Southern migration -->
+      <div class="pairing">
+        <div class="pairing__row">
+          <div class="pairing__side pairing__side--news">
+            <span class="pairing__label">News</span>
+            <h3 class="pairing__title t-h3">A Few Flagships' Applications Aren't a Regional Story</h3>
+            <p class="t-body">The "students are fleeing blue states for red ones" narrative rests almost entirely on anecdotes from a handful of highly visible flagship schools with strong football brands and aggressive out-of-state recruiting. Higher-ed data analyst Jon Boeckenstedt's population-level look at IPEDS and WICHE migration data found the enrollment shift tracks basic population growth in the Southeast, not an ideological sort: more people live there now, so more students from there, and to there, show up in the numbers. A dozen students who fit a narrative isn't a data pattern. <a href="https://www.highereddatastories.com/2024/05/are-students-fleeing-to-south-to-avoid.html" target="_blank" rel="noopener">Higher Ed Data Stories, May 2024</a>.</p>
+            <p class="t-body">The complicating factor: "the South" isn't one story. Coverage of a handful of SEC flagships gaining Northeastern applicants skips past the fact that some of the poorest Southern states are losing their own college-educated graduates to brain drain elsewhere, even as their neighbors gain record out-of-state enrollment. A Hechinger Report piece argues public universities in states like Louisiana need to do far more to keep the students they educate. Both things are true of "the South" at once, and only one of them makes a good trend piece. <a href="https://hechingerreport.org/opinion-southern-states-have-a-brain-drain-problem-public-universities-can-and-should-be-doing-more-to-help/" target="_blank" rel="noopener">The Hechinger Report, July 13, 2026</a>.</p>
+          </div>
+          <div class="pairing__side pairing__side--noise">
+            <span class="pairing__label">Noise</span>
+            <div class="pairing__clipping">
+              <span class="pairing__clipping-venue">The Boston Globe</span>
+              <p class="pairing__clipping-headline">"'Yo, you got to go': Why more students from the Northeast are heading south for college"</p>
+              <span class="pairing__clipping-date">September 30, 2025</span>
+            </div>
+            <p class="pairing__source"><a href="https://www.bostonglobe.com/2025/09/30/lifestyle/southern-colleges-gaining-popularity/" target="_blank" rel="noopener">Read the original at The Boston Globe →</a></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pairing 4: HBCU affordability -->
+      <div class="pairing">
+        <div class="pairing__row">
+          <div class="pairing__side pairing__side--news">
+            <span class="pairing__label">News</span>
+            <h3 class="pairing__title t-h3">What the Howard Story Leaves Out About HBCU Affordability</h3>
+            <p class="t-body">In July 2026, Howard University unenrolled more than 500 incoming first-year students who hadn't met tuition or financial aid deadlines, and the story quickly became shorthand for "HBCUs are unaffordable." That reading skips past the actual affordability data.</p>
+            <p class="t-body">About 60 to 70 percent of HBCU students receive Pell Grants, roughly twice the rate at non-HBCU institutions, meaning HBCUs enroll a student population with substantially greater financial need to begin with (<a href="https://tcf.org/content/commentary/the-facts-on-hbcus-top-10-facts-about-historically-black-colleges-and-universities/" target="_blank" rel="noopener">The Century Foundation</a>). On sticker price, public HBCUs post lower average tuition than the broader four-year public sector (<a href="https://www.collegevine.com/faq/11269/what-s-the-average-hbcu-tuition-compared-to-other-schools" target="_blank" rel="noopener">CollegeVine</a>). These are institutions serving a higher-need population on tighter average budgets, not charging more for less.</p>
+            <p class="t-body">None of that makes Howard's own financial aid communication failure disappear, and a specific institution unenrolling hundreds of admitted students over a payment deadline is a real, reportable failure. But treating one university's process breakdown as proof that HBCUs broadly are unaffordable gets the comparison backwards.</p>
+          </div>
+          <div class="pairing__side pairing__side--noise">
+            <span class="pairing__label">Noise</span>
+            <div class="pairing__clipping">
+              <span class="pairing__clipping-venue">CNN</span>
+              <p class="pairing__clipping-headline">"502 students lose spots at Howard University over tuition payments just weeks before classes start"</p>
+              <span class="pairing__clipping-date">July 25, 2026</span>
+            </div>
+            <p class="pairing__source"><a href="https://www.cnn.com/2026/07/25/us/howard-university-tuition-students-unenrolled" target="_blank" rel="noopener">Read the original at CNN →</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hub-section" id="past-issues">
+    <div class="wrap">
+      <div style="max-width: 720px;">
+        <h2 class="t-h2" style="margin-bottom: 10px;">Past issues</h2>
+        <p class="t-body" style="color: rgba(16,19,26,0.68);">This is the first issue. Past issues will collect here, readable in place with no click-through, as they publish.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="hub-section">
+    <div class="wrap">
+      <div style="max-width: 720px;">
+        <h2 class="t-h2" style="margin-bottom: 10px;">Looking for more?</h2>
+        <p class="t-body" style="color: rgba(16,19,26,0.7);">Programs, counselors, and other resources worth knowing live in the <a href="/resources/" style="text-decoration: underline; text-decoration-color: var(--rule-strong);">resource library</a>. And if you're looking for one-on-one tutoring rather than advice, <a class="inline-tutoring-link" href="/tutoring/">you can inquire here</a>.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<section class="newsletter-block">
+  <div class="wrap newsletter-inner">
+    <div class="newsletter-copy">
+      <p class="t-h3">Signal, not Noise.</p>
+      <p class="t-small">One email when there's something worth your attention. Nothing when there isn't.</p>
+    </div>
+    <form class="newsletter-form" action="https://akilbello.substack.com/api/v1/free" method="post" target="_blank" rel="noopener">
+      <label class="visually-hidden" for="newsletter-email">Email address</label>
+      <input id="newsletter-email" type="email" name="email" placeholder="you@email.com" required>
+      <button class="btn" type="submit">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Site</h4>
+        <ul>
+          <li><a href="/">Start Here</a></li>
+          <li><a href="/research/">Research</a></li>
+          <li><a href="/insights/">Insights</a></li>
+          <li><a href="/advice/">Advice</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>More</h4>
+        <ul>
+          <li><a href="/writing/">Writing</a></li>
+          <li><a href="/speaking/">Speaking</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Also</h4>
+        <ul>
+          <li><a href="/projects/">Projects</a></li>
+          <li><a href="/book/">Book</a></li>
+          <li><a href="/resources/">Resources</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Elsewhere</h4>
+        <div class="footer-social">
+          <a href="https://akilbello.substack.com" aria-label="Substack" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="3" fill="currentColor"/><rect x="3" y="9" width="18" height="3" fill="currentColor"/><path d="M3 14h18l-9 7-9-7z" fill="currentColor"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/akil-bello/" aria-label="LinkedIn" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 10v6.5M7.5 7.6v.1M11.5 16.5V13c0-1.4.9-2.3 2.1-2.3 1.2 0 1.9.8 1.9 2.3v3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </a>
+          <a href="https://www.instagram.com/akilbello/" aria-label="Instagram" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></svg>
+          </a>
+          <a href="https://twitter.com/akilbello" aria-label="Twitter" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 6.2c-.7.3-1.4.5-2.2.6.8-.5 1.4-1.2 1.6-2.1-.7.4-1.6.8-2.4.9a3.7 3.7 0 0 0-6.4 3.4 10.6 10.6 0 0 1-7.7-4 3.7 3.7 0 0 0 1.2 5 3.6 3.6 0 0 1-1.7-.5v.1a3.7 3.7 0 0 0 3 3.6 3.7 3.7 0 0 1-1.7.1 3.7 3.7 0 0 0 3.5 2.6A7.5 7.5 0 0 1 3 17.4a10.6 10.6 0 0 0 5.7 1.7c6.9 0 10.6-5.7 10.6-10.6v-.5c.7-.5 1.3-1.2 1.8-1.9z" fill="currentColor"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="t-small">© <span id="footer-year"></span> Akil Bello.</p>
+      <p class="t-small"><a href="/privacy/">Privacy</a> · <a href="/copyright/">Copyright</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/js/site.js"></script>
+<script>document.getElementById('footer-year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
