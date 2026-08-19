@@ -910,3 +910,14 @@ Open questions surfaced, not resolved: see "Stop and report" note after this bat
 Akil's calls on the two items raised after this batch:
 - Footer's `/privacy/` and `/copyright/` links (not in Section 2's directory structure, not in any batch checklist): build minimal stub pages later. **Do in Batch 5**, alongside 404 and Resources, since that's where the other launch-shell/stub pages get built. Real policy copy still comes from Akil.
 - Repo was not git-initialized during the build itself; initialized immediately after with an initial commit, per Akil's go-ahead.
+
+### v4.0.2 — Batch 2: Landing Page — 2026-08-19
+
+Built `/index.html`: cobalt hero (sticky-pinned photo layer + normal-flow overlay content, matching saragoldrickrab.com's actual technique, checked directly rather than guessed at) with the locked headline, ghosted "ABC" letterforms, the three reveal cards with locked copy, testimonial, newsletter. No footer link block, per the Landing exception.
+
+Verified visually (headless browser, not just markup review) at 1440/375, mid-scroll, hover, keyboard-focus, and reduced-motion. Caught and fixed one real bug before it shipped: pre-expanded mobile cards made the hero overlay taller than 100vh, so `align-items: flex-end` pushed the overflow up behind the header. Mobile now gets a simpler static photo-banner-then-content layout instead of the absolute-overlap technique — no sticky pin at that scale, which wasn't buying much anyway on a screen that short.
+
+Decisions made:
+- **Hero photograph**: `NACAC talk IMG_6373.JPG` from `Media/Akil photos/Akil Presenting and Action Shots/` — standing, mid-gesture, 4000×2667 source (resized to 2000px, JPEG+WebP, both under 500KB). Picked over several other candidates, including a genuinely better "pointing" gesture shot (`Npea conference presentating.jpg`) that was only 561×561 in every copy of it found in the client folder, too low-res for a full-bleed hero. **This is an easy swap, not a locked choice** — flagged per Section 1, since photo selection wasn't explicitly delegated.
+- **Kourtney Cockrell's testimonial byline**: rendered exactly as the locked copy gives it ("Kourtney Cockrell, JPMorgan Chase & Co.") rather than guessing at a trim of her full title, per the batch's own instruction to "render the short form... and ask Akil for the trim." Still open if he wants the fuller title shown instead.
+- Spotlight Strip mount included on Landing (renders nothing today, array is empty) — Section 5.2's language on whether the strip appears on Landing itself is genuinely ambiguous, and an empty array makes the question moot until Akil actually populates it.

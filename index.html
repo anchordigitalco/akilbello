@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akil Bello — Testing, Admissions, and Educational Access</title>
+<meta name="description" content="Akil Bello writes and speaks on standardized testing, college admissions, and educational access, backed by more than thirty years inside the system and his own original research.">
+<link rel="canonical" href="https://akilbello.com/">
+
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="shortcut icon" href="/assets/img/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/img/favicon-192.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/assets/css/site.css">
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YN2QV7H2JM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YN2QV7H2JM');
+</script>
+
+<style>
+  /*
+    Landing-only hero treatment. Genuinely single-use (CLAUDE.md Section 2
+    allows page-specific CSS in a head <style> block for exactly this case).
+
+    Hero scroll behavior (CLAUDE.md Section 6): checked the actual reference,
+    saragoldrickrab.com, rather than guess at "stays anchored while a
+    transparent layer scrolls over it" — its hero photo is a position:sticky
+    layer; headline/CTA content is a normal-flow overlay that scrolls up and
+    away at the normal rate while the photo stays pinned for the wrapper's
+    extra height, then releases. That's what this reproduces. No
+    background-attachment:fixed (breaks iOS Safari), no JS.
+  */
+  body { overflow-x: hidden; }
+
+  .hero {
+    position: relative;
+    min-height: 130vh;
+    background: linear-gradient(135deg, var(--cobalt) 0%, var(--cobalt-deep) 100%);
+  }
+  .hero-media {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+  }
+  .hero-media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 78% 15%;
+  }
+  .hero-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(100deg, var(--cobalt) 0%, rgba(0,71,171,0.86) 32%, rgba(0,50,122,0.42) 62%, rgba(0,50,122,0.2) 100%);
+  }
+
+  /* Header floats transparently over the hero's top edge (5.1: "directly
+     over the cobalt hero on Landing"), rather than pushing the hero down. */
+  .site-header--overlay-hero {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    z-index: 5;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 100vh;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+  }
+  .hero-overlay-inner {
+    position: relative;
+    width: 100%;
+    padding-bottom: 72px;
+  }
+
+  .hero-abc {
+    position: absolute;
+    left: 0; right: 0; bottom: -0.12em;
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(6rem, 17vw, 17rem);
+    line-height: 1;
+    color: rgba(255,255,255,0.07);
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+  }
+
+  .hero-headline {
+    position: relative;
+    z-index: 1;
+    color: var(--white);
+    max-width: 16ch;
+    margin-bottom: 40px;
+  }
+
+  .hero .reveal-cards { position: relative; z-index: 1; }
+
+  .testimonial-section {
+    padding: var(--section-pad) 0;
+    background: var(--paper);
+  }
+  .testimonial {
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .testimonial blockquote {
+    margin: 0 0 var(--sp-3);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.3rem, 2.6vw, 1.9rem);
+    line-height: 1.35;
+    letter-spacing: -0.005em;
+    color: var(--ink);
+  }
+  .testimonial cite {
+    display: block;
+    font-style: normal;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    color: rgba(16,19,26,0.6);
+  }
+  .testimonial cite strong { color: var(--ink); font-weight: 600; }
+
+  @media (max-width: 820px) {
+    /* The sticky-pin scroll effect needs real spare height to read as
+       intentional rather than broken, and cards render pre-expanded at
+       this width (Section 4), which makes the overlay content taller than
+       one viewport. Simplify: a static photo banner up top, content in
+       normal flow below it — no absolute overlap, nothing to overflow. */
+    .hero { min-height: 0; }
+    .hero-media { position: relative; height: 64vh; min-height: 440px; }
+    .site-header--overlay-hero { position: absolute; }
+    .hero-overlay {
+      position: relative;
+      height: auto;
+      padding-top: calc(var(--header-height) + 28px);
+    }
+    .hero-overlay-inner { padding-bottom: 40px; }
+    .hero-abc { display: none; } /* no longer has a stable box to sit behind */
+  }
+  @media (prefers-reduced-motion: reduce) {
+    /* position:sticky is scroll-linked, not autoplaying motion, so it is
+       intentionally left active — see CLAUDE.md 3.5 note above. */
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header site-header--on-cobalt site-header--overlay-hero">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="/">
+      <img src="/assets/img/logo.png" alt="Akil Bello" width="34" height="34">
+      Akil Bello
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <ul class="site-nav__list">
+        <li class="site-nav__start" data-open="false">
+          <button type="button" aria-haspopup="true" aria-expanded="false">
+            Start Here
+            <svg class="chevron" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <ul class="site-nav__dropdown" role="menu">
+            <li role="none"><a role="menuitem" href="/writing/">Writing</a></li>
+            <li role="none"><a role="menuitem" href="/projects/">Projects</a></li>
+          </ul>
+        </li>
+        <li><a href="/research/">Research</a></li>
+        <li><a href="/insights/">Insights</a></li>
+        <li><a href="/advice/">Advice</a></li>
+        <li><a href="/speaking/">Speaking</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/resources/">Resources</a></li>
+      </ul>
+    </nav>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <nav id="mobile-nav" class="mobile-nav" data-open="false" aria-label="Mobile">
+    <ul>
+      <li>
+        <span class="mobile-nav__sublabel">Start Here</span>
+        <ul class="mobile-nav__sub">
+          <li><a href="/writing/">Writing</a></li>
+          <li><a href="/projects/">Projects</a></li>
+        </ul>
+      </li>
+      <li><a href="/research/">Research</a></li>
+      <li><a href="/insights/">Insights</a></li>
+      <li><a href="/advice/">Advice</a></li>
+      <li><a href="/speaking/">Speaking</a></li>
+      <li><a href="/contact/">Contact</a></li>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/resources/">Resources</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div id="spotlight-mount"></div>
+
+<main id="main">
+
+  <div class="hero">
+    <div class="hero-media" aria-hidden="true">
+      <picture>
+        <source srcset="/assets/img/hero/hero-akil-speaking.webp" type="image/webp">
+        <img src="/assets/img/hero/hero-akil-speaking.jpg" alt="">
+      </picture>
+    </div>
+
+    <div class="hero-overlay">
+      <div class="wrap hero-overlay-inner">
+        <div class="hero-abc" aria-hidden="true"><span>A</span><span>B</span><span>C</span></div>
+
+        <h1 class="t-display hero-headline">What kind of problem are you trying to solve?</h1>
+
+        <div class="reveal-cards stagger">
+          <a class="reveal-card" href="/research/">
+            <span class="reveal-card__bubble-row">
+              <span class="reveal-card__bubble">
+                <svg viewBox="0 0 26 26" aria-hidden="true"><circle class="fill" cx="13" cy="13" r="9"/><circle class="ring" cx="13" cy="13" r="10.5"/></svg>
+              </span>
+              <span class="reveal-card__letter">A</span>
+            </span>
+            <h3 class="reveal-card__title t-h3">Show me the evidence.</h3>
+            <p class="reveal-card__detail t-small">Research on the numbers behind admissions, access, affordability, testing, and rankings.</p>
+          </a>
+
+          <a class="reveal-card" href="/insights/">
+            <span class="reveal-card__bubble-row">
+              <span class="reveal-card__bubble">
+                <svg viewBox="0 0 26 26" aria-hidden="true"><circle class="fill" cx="13" cy="13" r="9"/><circle class="ring" cx="13" cy="13" r="10.5"/></svg>
+              </span>
+              <span class="reveal-card__letter">B</span>
+            </span>
+            <h3 class="reveal-card__title t-h3">Explain the game.</h3>
+            <p class="reveal-card__detail t-small">How institutions use metrics, incentives, and selective storytelling to make decisions.</p>
+          </a>
+
+          <a class="reveal-card" href="/advice/">
+            <span class="reveal-card__bubble-row">
+              <span class="reveal-card__bubble">
+                <svg viewBox="0 0 26 26" aria-hidden="true"><circle class="fill" cx="13" cy="13" r="9"/><circle class="ring" cx="13" cy="13" r="10.5"/></svg>
+              </span>
+              <span class="reveal-card__letter">C</span>
+            </span>
+            <h3 class="reveal-card__title t-h3">Help me make a call.</h3>
+            <p class="reveal-card__detail t-small">Practical guidance for choosing schools, handling tests, and cutting through unhelpful noise.</p>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="testimonial-section">
+    <div class="wrap">
+      <div class="testimonial">
+        <blockquote>&ldquo;Challenged us to think critically about equity, opportunity, and the systems that shape postsecondary access.&rdquo;</blockquote>
+        <!-- Full title is "Vice President and Regional Director, Global Philanthropy and
+             Corporate Responsibility, JPMorgan Chase & Co." — too long for display per
+             CLAUDE.md Batch 2. Short form below is the locked copy; ask Akil if he wants
+             a trimmed fuller title shown instead of just the company name. -->
+        <cite><strong>Kourtney Cockrell</strong>, JPMorgan Chase &amp; Co.</cite>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<section class="newsletter-block">
+  <div class="wrap newsletter-inner">
+    <div class="newsletter-copy">
+      <p class="t-h3">Signal, not Noise.</p>
+      <p class="t-small">One email when there's something worth your attention. Nothing when there isn't.</p>
+    </div>
+    <form class="newsletter-form" action="https://akilbello.substack.com/api/v1/free" method="post" target="_blank" rel="noopener">
+      <label class="visually-hidden" for="newsletter-email">Email address</label>
+      <input id="newsletter-email" type="email" name="email" placeholder="you@email.com" required>
+      <button class="btn" type="submit">Subscribe</button>
+    </form>
+  </div>
+</section>
+<!-- Landing ends here, per CLAUDE.md Batch 2: no footer link block. The
+     header nav plus the three cards already do this page's navigational
+     work. -->
+
+<script src="/assets/js/site.js"></script>
+</body>
+</html>
