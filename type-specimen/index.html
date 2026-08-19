@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Type Specimen — Akil Bello (internal)</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!--
+  Google Fonts note: two of the four named candidates in CLAUDE.md 3.3 are
+  not distributed on Google Fonts and no licensed file for them exists in
+  this project — General Sans ships via Fontshare, Neue Montreal is a paid
+  Pangram Pangram release. Loading either would violate the "nothing else
+  external except GA" rule and neither can be embedded without a license.
+  This page substitutes the closest free Google Fonts analog for those two
+  and labels them clearly below. Space Grotesk and Archivo render as the
+  real, correct faces. Get the real files for the other two (or confirm
+  Fontshare CDN is acceptable) before using this page to lock the choice.
+-->
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Archivo:wght@700&family=Manrope:wght@700&family=Instrument+Sans:wght@700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/assets/css/site.css">
+
+<style>
+  body { background: var(--paper); }
+  .specimen-header { padding: var(--sp-6) 0 var(--sp-4); border-bottom: 1px solid var(--rule); }
+  .specimen-header .t-h1 { font-family: var(--font-body); font-weight: 700; margin-bottom: var(--sp-2); }
+  .specimen-note {
+    max-width: 70ch;
+    color: rgba(16,19,26,0.65);
+    font-size: 0.94rem;
+    line-height: 1.6;
+  }
+  .specimen-row {
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    border-top: 1px solid var(--rule);
+  }
+  .specimen-col {
+    flex: 0 0 460px;
+    padding: var(--sp-4) var(--sp-3);
+    border-right: 1px solid var(--rule);
+  }
+  .specimen-col__label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cobalt-deep);
+    margin-bottom: 4px;
+    display: block;
+  }
+  .specimen-col__sub {
+    display: block;
+    font-size: 0.78rem;
+    color: rgba(16,19,26,0.5);
+    margin-bottom: var(--sp-3);
+  }
+  .specimen-hero {
+    font-weight: 700;
+    font-size: 2.3rem;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    margin-bottom: var(--sp-4);
+  }
+  .specimen-hub {
+    font-weight: 700;
+    font-size: 1.6rem;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    margin-bottom: var(--sp-3);
+  }
+  .specimen-card {
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: var(--sp-3);
+  }
+  .specimen-card .letter {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    color: var(--cobalt-deep);
+    display: block;
+    margin-bottom: 6px;
+  }
+  .specimen-card h3 {
+    font-weight: 700;
+    font-size: 1.18rem;
+    line-height: 1.22;
+    letter-spacing: -0.005em;
+    margin-bottom: 6px;
+  }
+  .specimen-card p { font-family: var(--font-body); font-size: 0.86rem; line-height: 1.55; color: rgba(16,19,26,0.68); }
+  .specimen-body {
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: rgba(16,19,26,0.85);
+  }
+  .substitute-flag {
+    display: inline-block;
+    margin-top: var(--sp-2);
+    padding: 6px 10px;
+    background: var(--mustard);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    border-radius: var(--radius);
+  }
+</style>
+</head>
+<body>
+
+<div class="noindex-banner">Internal / unlinked — not indexed, not part of site navigation</div>
+
+<div class="wrap specimen-header">
+  <h1 class="t-h1">Type specimen: four display-face candidates</h1>
+  <p class="specimen-note">
+    Per CLAUDE.md Section 3.3, typography is not locked. This renders the Landing hero headline,
+    one Landing card, one hub headline, and a body paragraph, once per candidate, side by side
+    at real size. Body copy stays in Inter throughout — Inter is the body-text default, not one
+    of the four display candidates. This page does not lock anything; it is what Akil needs to
+    make that call.
+  </p>
+</div>
+
+<div class="specimen-row">
+
+  <!-- Space Grotesk — real, correct render; current working default -->
+  <div class="specimen-col" style="--font-display: 'Space Grotesk', system-ui, sans-serif;">
+    <span class="specimen-col__label">A — Space Grotesk</span>
+    <span class="specimen-col__sub">Working default. Real Google Fonts render.</span>
+    <p class="specimen-hero" style="font-family: var(--font-display);">What kind of problem are you trying to solve?</p>
+    <div class="specimen-card">
+      <span class="letter">A</span>
+      <h3 style="font-family: var(--font-display);">Show me the evidence.</h3>
+      <p>Research on the numbers behind admissions, access, affordability, testing, and rankings.</p>
+    </div>
+    <p class="specimen-hub" style="font-family: var(--font-display);">What the story leaves out</p>
+    <p class="specimen-body">For nearly a century, admission testing has presented the approximations of psychology as the precision of physics. I'm writing the book that exposes what tests actually measure, how the industry operates, and what a hundred years of deceptive precision has cost American students.</p>
+  </div>
+
+  <!-- Archivo — real, correct render -->
+  <div class="specimen-col" style="--font-display: 'Archivo', system-ui, sans-serif;">
+    <span class="specimen-col__label">B — Archivo</span>
+    <span class="specimen-col__sub">Real Google Fonts render.</span>
+    <p class="specimen-hero" style="font-family: var(--font-display);">What kind of problem are you trying to solve?</p>
+    <div class="specimen-card">
+      <span class="letter">A</span>
+      <h3 style="font-family: var(--font-display);">Show me the evidence.</h3>
+      <p>Research on the numbers behind admissions, access, affordability, testing, and rankings.</p>
+    </div>
+    <p class="specimen-hub" style="font-family: var(--font-display);">What the story leaves out</p>
+    <p class="specimen-body">For nearly a century, admission testing has presented the approximations of psychology as the precision of physics. I'm writing the book that exposes what tests actually measure, how the industry operates, and what a hundred years of deceptive precision has cost American students.</p>
+  </div>
+
+  <!-- General Sans — SUBSTITUTE (Manrope). Real face is Fontshare-only. -->
+  <div class="specimen-col" style="--font-display: 'Manrope', system-ui, sans-serif;">
+    <span class="specimen-col__label">C — General Sans</span>
+    <span class="specimen-col__sub">Substitute shown: Manrope (closest free analog)</span>
+    <p class="specimen-hero" style="font-family: var(--font-display);">What kind of problem are you trying to solve?</p>
+    <div class="specimen-card">
+      <span class="letter">A</span>
+      <h3 style="font-family: var(--font-display);">Show me the evidence.</h3>
+      <p>Research on the numbers behind admissions, access, affordability, testing, and rankings.</p>
+    </div>
+    <p class="specimen-hub" style="font-family: var(--font-display);">What the story leaves out</p>
+    <p class="specimen-body">For nearly a century, admission testing has presented the approximations of psychology as the precision of physics. I'm writing the book that exposes what tests actually measure, how the industry operates, and what a hundred years of deceptive precision has cost American students.</p>
+    <span class="substitute-flag">Not the real face — General Sans is Fontshare-only, not loadable under the Google-Fonts-only rule</span>
+  </div>
+
+  <!-- Neue Montreal — SUBSTITUTE (Instrument Sans). Real face requires a paid license. -->
+  <div class="specimen-col" style="--font-display: 'Instrument Sans', system-ui, sans-serif;">
+    <span class="specimen-col__label">D — Neue Montreal</span>
+    <span class="specimen-col__sub">Substitute shown: Instrument Sans (closest free analog)</span>
+    <p class="specimen-hero" style="font-family: var(--font-display);">What kind of problem are you trying to solve?</p>
+    <div class="specimen-card">
+      <span class="letter">A</span>
+      <h3 style="font-family: var(--font-display);">Show me the evidence.</h3>
+      <p>Research on the numbers behind admissions, access, affordability, testing, and rankings.</p>
+    </div>
+    <p class="specimen-hub" style="font-family: var(--font-display);">What the story leaves out</p>
+    <p class="specimen-body">For nearly a century, admission testing has presented the approximations of psychology as the precision of physics. I'm writing the book that exposes what tests actually measure, how the industry operates, and what a hundred years of deceptive precision has cost American students.</p>
+    <span class="substitute-flag">Not the real face — Neue Montreal (PP) is a paid license, not on Google Fonts</span>
+  </div>
+
+</div>
+
+</body>
+</html>

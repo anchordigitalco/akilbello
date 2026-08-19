@@ -1,0 +1,214 @@
+# --------------------------------------------------
+# Carried forward from akilbello-com-v3.69/_redirects and extended for the
+# v4.0 path structure. Two structural changes from v3, both intentional:
+#
+#   1. v3's canonical pages were extensionless with NO trailing slash
+#      (/about). v4 generates every page as page-name/index.html on disk,
+#      so the trailing-slash form is now canonical (/about/). Section 9
+#      below is rewritten accordingly, and v3's old trailing-slash-strips-
+#      to-bare-path rules are removed rather than carried forward, since
+#      they would now fight the v4 canonical form.
+#   2. v3's "Writing" section lived at /posts/; v4 renames it /writing/
+#      (CLAUDE.md Section 2). Every legacy redirect that used to land on
+#      /posts/... now lands on the equivalent /writing/... path.
+#
+# One rule was deliberately dropped, not carried forward: v3 redirected
+# /tutoring and /tutoring/ to /posts. In v4, tutoring is real (if unlisted,
+# noindex) content at /tutoring/ (CLAUDE.md Section 8.2), so redirecting it
+# away would break the page. See the tutoring line under Section 9.
+# --------------------------------------------------
+
+# --------------------------------------------------
+# 1. SPECIFIC PAGES, TYPOS & SOCIAL SHARES
+# --------------------------------------------------
+/in-th-news/             /in-public/         301
+/in-th-news              /in-public/         301
+/media                   /in-public/         301
+/media.html              /in-public/         301
+/akilbello               /about/             301
+/akilbello/              /about/             301
+/reports/                /research/          301
+/reports                 /research/          301
+/blog/*                  /writing/           301
+/blog-2/                 /writing/           301
+/david-coleman-has-failed-as-college-boards-leader/ /writing/ 301
+/david-coleman-has-failed-as-college-boards-leader  /writing/ 301
+
+# --------------------------------------------------
+# 2. PDF & RESEARCH FILE REDIRECTS
+# --------------------------------------------------
+# Old WP upload paths point to the research page (originals not individually
+# recoverable at these paths; real files now live directly under /research/).
+/wp-content/uploads/*    /research/          301
+/files/*                 /research/          301
+
+# --------------------------------------------------
+# 3. WORDPRESS ARCHIVES TO WRITING/ABOUT INDEXES
+# --------------------------------------------------
+# Trailing wildcard also catches nested feed URLs under these paths
+# (e.g. /tag/slug/feed/), since Netlify splats consume the rest of the path.
+/category/*              /writing/           301
+/tag/*                   /writing/           301
+/author/*                /about/             301
+
+# --------------------------------------------------
+# 4. SPECIFIC OLD WORDPRESS POST URLS (must precede the generic
+#    /YYYY/MM/DD/* catch-all in section 5, or these never fire)
+# --------------------------------------------------
+# Trailing /* on the slash variant also catches that post's old
+# /feed/ and /comment-page-N/ sub-paths, redirecting them to the post.
+/2019/12/21/gre-the-one-test   /writing/gre-the-one-test/ 301
+/2019/12/21/gre-the-one-test/*   /writing/gre-the-one-test/ 301
+/2019/02/28/why-arent-more-colleges-test-optional   /writing/why-arent-more-colleges-test-optional/ 301
+/2019/02/28/why-arent-more-colleges-test-optional/*   /writing/why-arent-more-colleges-test-optional/ 301
+/2020/03/25/temperature-is-to-testing-as   /writing/temperature-is-to-testing-as/ 301
+/2020/03/25/temperature-is-to-testing-as/*   /writing/temperature-is-to-testing-as/ 301
+/2018/12/26/access-organizations-providing-social-capital   /writing/access-organizations-providing-social-capital/ 301
+/2018/12/26/access-organizations-providing-social-capital/*   /writing/access-organizations-providing-social-capital/ 301
+/2020/05/21/college-career-and-cremation-benchmarks   /writing/college-career-and-cremation-benchmarks/ 301
+/2020/05/21/college-career-and-cremation-benchmarks/*   /writing/college-career-and-cremation-benchmarks/ 301
+/2022/04/29/hateread-admissions-testing-and-the-media   /writing/hateread-admissions-testing-and-the-media/ 301
+/2022/04/29/hateread-admissions-testing-and-the-media/*   /writing/hateread-admissions-testing-and-the-media/ 301
+/2020/10/16/dont-believe-the-hype   /writing/dont-believe-the-hype/ 301
+/2020/10/16/dont-believe-the-hype/*   /writing/dont-believe-the-hype/ 301
+/2020/10/26/standardized-testing-the-temporal-scan-of-education   /writing/standardized-testing-the-temporal-scan-of-education/ 301
+/2020/10/26/standardized-testing-the-temporal-scan-of-education/*   /writing/standardized-testing-the-temporal-scan-of-education/ 301
+/2021/08/29/college-essay-trauma-porn   /writing/college-essay-trauma-porn/ 301
+/2021/08/29/college-essay-trauma-porn/*   /writing/college-essay-trauma-porn/ 301
+/2021/08/09/college-admissions-resources   /writing/college-admissions-resources/ 301
+/2021/08/09/college-admissions-resources/*   /writing/college-admissions-resources/ 301
+/2021/10/02/should-you-take-the-sat-act-or-not   /writing/should-you-take-the-sat-act-or-not/ 301
+/2021/10/02/should-you-take-the-sat-act-or-not/*   /writing/should-you-take-the-sat-act-or-not/ 301
+/2021/12/19/ben-simmons-and-educational-testing   /writing/ben-simmons-and-educational-testing/ 301
+/2021/12/19/ben-simmons-and-educational-testing/*   /writing/ben-simmons-and-educational-testing/ 301
+/2023/06/29/merit-myths-and-money   /writing/merit-myths-and-money/ 301
+/2023/06/29/merit-myths-and-money/*   /writing/merit-myths-and-money/ 301
+/2024/02/29/cutting-room-the-misguided-war-on-test-optional   /writing/cutting-room-the-misguided-war-on-test-optional/ 301
+/2024/02/29/cutting-room-the-misguided-war-on-test-optional/*   /writing/cutting-room-the-misguided-war-on-test-optional/ 301
+/2024/05/06/the-ny-times-doesnt-cover-college   /writing/the-ny-times-doesnt-cover-college/ 301
+/2024/05/06/the-ny-times-doesnt-cover-college/*   /writing/the-ny-times-doesnt-cover-college/ 301
+/2024/10/23/the-lionization-of-testing-and-other-weird-metrics   /writing/the-lionization-of-testing-and-other-weird-metrics/ 301
+/2024/10/23/the-lionization-of-testing-and-other-weird-metrics/*   /writing/the-lionization-of-testing-and-other-weird-metrics/ 301
+/2024/11/29/the-p-in-psat-doesnt-stand-for-practice   /writing/the-p-in-psat-doesnt-stand-for-practice/ 301
+/2024/11/29/the-p-in-psat-doesnt-stand-for-practice/*   /writing/the-p-in-psat-doesnt-stand-for-practice/ 301
+/2025/03/03/college-sports-and-college-search   /writing/college-sports-and-college-search/ 301
+/2025/03/03/college-sports-and-college-search/*   /writing/college-sports-and-college-search/ 301
+/2025/03/19/what-is-a-good-college   /writing/what-is-a-good-college/ 301
+/2025/03/19/what-is-a-good-college/*   /writing/what-is-a-good-college/ 301
+/2024/12/10/big-tobacco-is-to-test-publishing-as   /writing/big-tobacco-is-to-test-publishing-as/ 301
+/2024/12/10/big-tobacco-is-to-test-publishing-as/*   /writing/big-tobacco-is-to-test-publishing-as/ 301
+/2025/01/03/large-language-models-misnamed-ai-are-not-intelligent   /writing/large-language-models-misnamed-ai-are-not-intelligent/ 301
+/2025/01/03/large-language-models-misnamed-ai-are-not-intelligent/*   /writing/large-language-models-misnamed-ai-are-not-intelligent/ 301
+/2025/01/12/hbcu-vs-hrc   /writing/hbcu-vs-hrc/ 301
+/2025/01/12/hbcu-vs-hrc/*   /writing/hbcu-vs-hrc/ 301
+/2025/03/04/first-black-graduate   /writing/first-black-graduate/ 301
+/2025/03/04/first-black-graduate/*   /writing/first-black-graduate/ 301
+/2025/04/20/its-so-hard-to-get-into-college   /writing/its-so-hard-to-get-into-college/ 301
+/2025/04/20/its-so-hard-to-get-into-college/*   /writing/its-so-hard-to-get-into-college/ 301
+/2025/06/08/the-myths-of-gpa-in-college-admissions-explained   /writing/the-myths-of-gpa-in-college-admissions-explained/ 301
+/2025/06/08/the-myths-of-gpa-in-college-admissions-explained/*   /writing/the-myths-of-gpa-in-college-admissions-explained/ 301
+/2025/05/03/should-you-take-the-sat-act-in-2025   /writing/should-you-take-the-sat-act-in-2025/ 301
+/2025/05/03/should-you-take-the-sat-act-in-2025/*   /writing/should-you-take-the-sat-act-in-2025/ 301
+/2025/12/20/the-abcs-of-college-board   /writing/the-abcs-of-college-board/ 301
+/2025/12/20/the-abcs-of-college-board/*   /writing/the-abcs-of-college-board/ 301
+/2026/01/14/beyond-the-headlines-a-review-of-miracle-children   /writing/beyond-the-headlines-a-review-of-miracle-children/ 301
+/2026/01/14/beyond-the-headlines-a-review-of-miracle-children/*   /writing/beyond-the-headlines-a-review-of-miracle-children/ 301
+/2026/02/11/trying-out-the-clt   /writing/trying-out-the-clt/ 301
+/2026/02/11/trying-out-the-clt/*   /writing/trying-out-the-clt/ 301
+/2026/03/01/test-scores-tell-you-who-your-child-beat-not-what-your-child-knows   /writing/test-scores-tell-you-who-your-child-beat-not-what-your-child-knows/ 301
+/2026/03/01/test-scores-tell-you-who-your-child-beat-not-what-your-child-knows/*   /writing/test-scores-tell-you-who-your-child-beat-not-what-your-child-knows/ 301
+/2020/05/04/do-you-need-a-private-college-counselor   /writing/do-you-need-a-private-college-counselor/ 301
+/2020/05/04/do-you-need-a-private-college-counselor/*   /writing/do-you-need-a-private-college-counselor/ 301
+/2025/08/14/do-you-need-a-private-college-counselor-i-asked-the-pros   /writing/do-you-need-a-private-college-counselor-i-asked-the-pros/ 301
+/2025/08/14/do-you-need-a-private-college-counselor-i-asked-the-pros/*   /writing/do-you-need-a-private-college-counselor-i-asked-the-pros/ 301
+/2019/06/24/iacac-2019-keynote-address/*   /writing/iacac-2019-keynote-address/ 301
+/2020/06/01/its-time-to-fix-standardized-testing/*   /writing/its-time-to-fix-standardized-testing/ 301
+/2020/07/10/shuffling-the-deckchairs-of-testing/*   /writing/shuffling-the-deckchairs-of-testing/ 301
+/2021/08/27/what-if-thoughts-on-education/*   /writing/what-if-thoughts-on-education/ 301
+/2024/09/17/cutting-room-floor-the-hidden-factors-influencing-college-admissions-decisions/*   /writing/cutting-room-floor-the-hidden-factors-influencing-college-admissions-decisions/ 301
+/2025/07/25/ai-cheating-the-sat-act-em-dash-controversy/*   /writing/ai-cheating-the-sat-act-em-dash-controversy/ 301
+/2023/07/03/race-conscious-admissions-a-family-guide/*   /writing/race-conscious-admissions-a-family-guide/ 301
+
+# --------------------------------------------------
+# 5. GENERIC OLD WORDPRESS POST URL CLEANUP (fallback for any
+#    /YYYY/MM/DD/slug URL not explicitly listed above)
+# --------------------------------------------------
+/[0-9][0-9][0-9][0-9]/[0-9][0-9]/[0-9][0-9]/* /writing/:splat    301
+
+# --------------------------------------------------
+# 6. FEEDS
+# --------------------------------------------------
+/feed/                   /                   301
+
+# --------------------------------------------------
+# 7. FIXES FOR OLD BASE-LEVEL WORDPRESS SLUGS (GSC DATA)
+# --------------------------------------------------
+/who-wins-with-sat-and-act-school-day/  /writing/ 301
+/who-wins-with-sat-and-act-school-day   /writing/ 301
+/assessing-the-assessment-shsat/        /writing/ 301
+/assessing-the-assessment-shsat         /writing/ 301
+/cheating-twice-as-hard-to-get-half-as-much-lessons-from-the-t-m-landry-college-preparatory-school/ /writing/cheating-twice-as-hard-to-get-half-as-much-lessons-from-the-t-m-landry-college-preparatory-school/ 301
+/cheating-twice-as-hard-to-get-half-as-much-lessons-from-the-t-m-landry-college-preparatory-school  /writing/cheating-twice-as-hard-to-get-half-as-much-lessons-from-the-t-m-landry-college-preparatory-school/ 301
+
+# --------------------------------------------------
+# 8. RETIRED POSTS
+# --------------------------------------------------
+# v3.69's /posts/retired/ collection does not migrate to v4 (CLAUDE.md
+# Section 8.2: "Skip posts/retired/. Those are deliberately retired and do
+# not migrate."). These now land on the general Writing archive instead of
+# a retired-only collection that no longer exists.
+/did-khan-pull-out-his-disruptor/ /writing/ 301
+/did-khan-pull-out-his-disruptor  /writing/ 301
+/stanford-shows-theyre-not-so-smart-after-all/ /writing/ 301
+/stanford-shows-theyre-not-so-smart-after-all  /writing/ 301
+/its-not-the-test/               /writing/ 301
+/its-not-the-test                /writing/ 301
+/the-perils-of-calculator-permission/ /writing/ 301
+/the-perils-of-calculator-permission  /writing/ 301
+/sat-disambiguation-founding-documents-and-the-great-global-conversation/ /writing/ 301
+/sat-disambiguation-founding-documents-and-the-great-global-conversation  /writing/ 301
+/my-favorite-college-search-things/ /writing/ 301
+/my-favorite-college-search-things  /writing/ 301
+/things-worth-reading/           /writing/ 301
+/things-worth-reading            /writing/ 301
+/2022/11/28/my-favorite-college-search-things/ /writing/ 301
+/2022/11/28/my-favorite-college-search-things  /writing/ 301
+
+# --------------------------------------------------
+# 9. v4.0: CLEAN URL CANONICALIZATION
+# v4 generates every page as page-name/index.html on disk, so the
+# trailing-slash form is canonical (CLAUDE.md Section 1). Every old
+# extensionless v3 path and every old .html path redirects to it. No force
+# flag is needed here (unlike v3.66's version of this section) because v4
+# ships no real .html file at any of these paths to compete with the
+# redirect.
+# --------------------------------------------------
+/about.html              /about/             301
+/about                   /about/             301
+/speaking.html           /speaking/          301
+/speaking                /speaking/          301
+/book.html               /book/              301
+/book                    /book/              301
+/resources.html          /resources/         301
+/resources               /resources/         301
+/research.html           /research/          301
+/research                /research/          301
+/contact.html            /contact/           301
+/contact                 /contact/           301
+/in-public.html          /in-public/         301
+/in-public               /in-public/         301
+/ideas-data              /research/          301
+/ideas-data.html         /research/          301
+/posts.html              /writing/           301
+/posts                   /writing/           301
+/posts/                  /writing/           301
+/index.html              /                   301
+
+# Tutoring is real (if unlisted, noindex) content in v4 — CLAUDE.md Section
+# 8.2 — so it is intentionally NOT redirected away here, unlike in v3.69.
+# /tutoring/ serves its own page.
+
+# --------------------------------------------------
+# 10. ABSOLUTE FALLBACK (must remain as the last rule)
+# --------------------------------------------------
+/*                       /404.html           404

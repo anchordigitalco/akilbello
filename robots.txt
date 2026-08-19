@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /tutoring/
+Disallow: /type-specimen/
+
+Sitemap: https://akilbello.com/sitemap.xml

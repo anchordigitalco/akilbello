@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Stub for Batch 1. Real sitemap gets generated in Batch 5, once every page
+  exists (CLAUDE.md Batch 5 checklist item 11). It excludes /tutoring/
+  (unlisted, noindex) and /type-specimen/ (internal, noindex).
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://akilbello.com/</loc></url>
+</urlset>

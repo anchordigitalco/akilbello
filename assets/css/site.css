@@ -1,0 +1,863 @@
+/* ==========================================================================
+   AkilBello.com v4.0 — Shared Stylesheet
+   Editorial / high-contrast / photo-forward. Off-white paper base, full-bleed
+   solid cobalt blocks at conversion/identity moments, one signature reveal
+   interaction (the Scantron bubble) reused site-wide. See /CLAUDE.md.
+
+   Contents:
+   1. Tokens (color, type, spacing, radius, motion, z-index)
+   2. Reset & base element styles
+   3. Type scale utility classes
+   4. Layout utilities (.wrap, .section)
+   5. Motion (keyframes, reduced-motion override)
+   6. Cobalt-block component
+   7. Reveal-card component (the signature interaction)
+   8. Header / nav
+   9. Global Spotlight Strip
+   10. Footer & newsletter ("Signal, not Noise")
+   11. Small shared utilities (buttons, visually-hidden, focus)
+   ========================================================================== */
+
+/* -----------------------------------------------------------------------
+   1. TOKENS
+   ----------------------------------------------------------------------- */
+:root {
+  /* Color — Primary */
+  --cobalt:       #0047AB;
+  --cobalt-deep:  #00327A;
+
+  /* Color — Accent */
+  --mustard:      #D9A441;
+  --mustard-deep: #B8842A;
+
+  /* Color — Neutrals */
+  --ink:          #10131A;   /* structural accent only: rules, borders, type — never a bg fill */
+  --paper:        #F7F6F2;   /* default page background */
+  --white:        #FFFFFF;   /* card surfaces on paper */
+
+  /* Color — Derived */
+  --text-dim:     rgba(247,246,242,0.72);  /* body text on cobalt — min contrast tier */
+  --rule:         rgba(16,19,26,0.12);     /* hairlines on paper */
+  --rule-strong:  rgba(16,19,26,0.22);
+
+  /* Fonts — token trio; the display face is not locked (see /type-specimen/) */
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+  --font-mono:    'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Spacing — 8px base unit, composed rather than restated */
+  --sp-1: 0.5rem;   /* 8px */
+  --sp-2: 1rem;     /* 16px */
+  --sp-3: 1.5rem;   /* 24px */
+  --sp-4: 2rem;     /* 32px */
+  --sp-5: 2.5rem;   /* 40px */
+  --sp-6: 3rem;     /* 48px */
+  --sp-8: 4rem;     /* 64px */
+
+  --content-max: 1180px;
+  --gutter: 40px;
+  --section-pad: clamp(64px, 9vw, 128px);
+
+  /* Radius — square/editorial. The Scantron bubble is the one true circle. */
+  --radius: 2px;
+
+  /* Motion */
+  --ease:        cubic-bezier(.2,.7,.2,1);
+  --ease-bubble: cubic-bezier(.34,1.4,.4,1);
+  --dur-fast:    .3s;
+  --dur-slow:    .4s;
+  --stagger-1:   .05s;
+  --stagger-2:   .16s;
+  --stagger-3:   .27s;
+
+  /* z-index — a real scale, not one-off numbers */
+  --z-nav-dropdown: 20;
+  --z-mobile-menu:  30;
+  --z-lightbox:     40;
+
+  --header-height: 84px;
+}
+
+/* -----------------------------------------------------------------------
+   2. RESET & BASE
+   ----------------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+* { -webkit-tap-highlight-color: transparent; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body::selection, *::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+::-moz-selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+img, picture, video, svg { display: block; max-width: 100%; }
+img { object-fit: cover; } /* Section 1: object-fit: cover on every image, no exceptions */
+
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+/* Focus — identical for keyboard and mouse-discoverable states, per 3.6 */
+:focus-visible {
+  outline: 2px solid var(--mustard);
+  outline-offset: 3px;
+}
+:focus:not(:focus-visible) { outline: none; }
+
+h1, h2, h3, h4, p, figure { margin: 0; }
+
+/* -----------------------------------------------------------------------
+   3. TYPE SCALE
+   ----------------------------------------------------------------------- */
+.t-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 5.2vw, 4.2rem);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+}
+.t-h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 4.2vw, 3.1rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+.t-h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+.t-h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.18rem;
+  line-height: 1.22;
+  letter-spacing: -0.005em;
+}
+.t-body {
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+.t-small {
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+.t-label {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* -----------------------------------------------------------------------
+   4. LAYOUT UTILITIES
+   ----------------------------------------------------------------------- */
+.wrap {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+@media (max-width: 560px) {
+  .wrap { padding: 0 22px; }
+  :root { --gutter: 22px; }
+}
+
+.section {
+  padding-top: var(--section-pad);
+  padding-bottom: var(--section-pad);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip link — present on interior pages; Landing omits it (nav's "Start Here"
+   already does that job for a single-screen page, see CLAUDE.md Batch 2). */
+.skip-link {
+  position: absolute;
+  left: var(--sp-2);
+  top: -60px;
+  background: var(--ink);
+  color: var(--paper);
+  padding: var(--sp-1) var(--sp-2);
+  z-index: var(--z-mobile-menu);
+  transition: top var(--dur-fast) var(--ease);
+}
+.skip-link:focus { top: var(--sp-2); }
+
+/* -----------------------------------------------------------------------
+   5. MOTION
+   ----------------------------------------------------------------------- */
+@keyframes fade-up-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.stagger > * {
+  opacity: 0;
+  animation: fade-up-in .6s var(--ease) forwards;
+}
+.stagger > *:nth-child(1) { animation-delay: var(--stagger-1); }
+.stagger > *:nth-child(2) { animation-delay: var(--stagger-2); }
+.stagger > *:nth-child(3) { animation-delay: var(--stagger-3); }
+
+/* Non-negotiable per 3.5: every animation and transition off, not shortened. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .stagger > * { opacity: 1; }
+}
+
+/* -----------------------------------------------------------------------
+   6. COBALT-BLOCK COMPONENT
+   Reused in exactly four places: Landing hero, About's Three Bios, Contact's
+   photo block, and the Global Spotlight Strip. Do not add a fifth without
+   asking (CLAUDE.md 3.2). Base class supplies the fill/text treatment;
+   pages compose their own inner layout inside it.
+   ----------------------------------------------------------------------- */
+.cobalt-block {
+  position: relative;
+  background: linear-gradient(135deg, var(--cobalt) 0%, var(--cobalt-deep) 100%);
+  color: var(--white);
+}
+.cobalt-block p,
+.cobalt-block .t-body,
+.cobalt-block .t-small {
+  color: var(--text-dim); /* min contrast tier for body copy on cobalt, per 3.6 */
+}
+.cobalt-block h1,
+.cobalt-block h2,
+.cobalt-block h3 {
+  color: var(--white);
+}
+
+/* -----------------------------------------------------------------------
+   7. REVEAL-CARD COMPONENT — the site's one signature interaction.
+   Canonical implementation: Landing's three answer cards (Batch 2).
+   Reused, not reforked, on Speaking's featured-talk cluster and About's
+   Three Bios (Batch 4). Lifted from v4-homepage-cards-mockup.html; the
+   mockup's `.tag` eyebrow is dropped entirely (no-eyebrow rule).
+
+   Variants:
+     .reveal-card              default — dark translucent card over a photo
+                                or cobalt fill (Landing).
+     .reveal-card--on-paper    ink-on-white variant for cards sitting on the
+                                paper background (Speaking's featured-talk
+                                cluster sits on paper, not a cobalt block).
+     .reveal-card--photo       photo-at-rest variant: a cover image fills the
+                                card, hover/focus reveals text over a scrim
+                                (About's Three Bios).
+   Markup pattern:
+     <div class="reveal-cards stagger">
+       <a class="reveal-card" href="...">
+         <span class="reveal-card__bubble-row">
+           <span class="reveal-card__bubble"><svg>...</svg></span>
+           <span class="reveal-card__letter">A</span>
+         </span>
+         <h3 class="reveal-card__title t-h3">Headline</h3>
+         <p class="reveal-card__detail t-small">Supporting line.</p>
+       </a>
+       ...
+     </div>
+   ----------------------------------------------------------------------- */
+.reveal-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: end; /* evenly aligned, not staggered in position — 3.4/Batch 2 */
+}
+@media (max-width: 820px) {
+  .reveal-cards { grid-template-columns: 1fr; }
+}
+
+.reveal-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 150px;
+  overflow: hidden;
+  border: 1px solid rgba(247,246,242,0.24);
+  border-radius: var(--radius);
+  background: rgba(16,19,26,0.42);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  padding: 22px 22px 24px;
+  text-align: left;
+  color: var(--white);
+  cursor: pointer;
+  transform: translateY(0);
+  transition: background var(--dur-slow) var(--ease),
+              border-color var(--dur-slow) var(--ease),
+              transform var(--dur-slow) var(--ease);
+}
+.reveal-card:hover,
+.reveal-card:focus-visible,
+.reveal-card.is-expanded {
+  background: rgba(16,19,26,0.62);
+  border-color: var(--mustard);
+  transform: translateY(-6px);
+}
+.reveal-card:focus-visible { outline: 2px solid var(--mustard); outline-offset: 3px; }
+
+/* On-paper variant — Speaking's featured-talk reveal cluster */
+.reveal-card--on-paper {
+  background: var(--white);
+  border-color: var(--rule);
+  color: var(--ink);
+}
+.reveal-card--on-paper:hover,
+.reveal-card--on-paper:focus-visible,
+.reveal-card--on-paper.is-expanded {
+  background: var(--white);
+  border-color: var(--mustard);
+}
+.reveal-card--on-paper .reveal-card__detail { color: rgba(16,19,26,0.68); }
+.reveal-card--on-paper .reveal-card__letter { color: var(--cobalt); }
+
+/* Photo variant — About's Three Bios */
+.reveal-card--photo {
+  min-height: 340px;
+  padding: 0;
+  background: var(--ink);
+}
+.reveal-card--photo .reveal-card__media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--dur-slow) var(--ease);
+}
+.reveal-card--photo:hover .reveal-card__media,
+.reveal-card--photo:focus-visible .reveal-card__media,
+.reveal-card--photo.is-expanded .reveal-card__media {
+  transform: scale(1.04);
+}
+.reveal-card--photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(16,19,26,0.88) 0%, rgba(16,19,26,0.15) 55%, transparent 100%);
+  transition: background var(--dur-slow) var(--ease);
+}
+.reveal-card--photo:hover::after,
+.reveal-card--photo:focus-visible::after,
+.reveal-card--photo.is-expanded::after {
+  background: rgba(16,19,26,0.86);
+}
+.reveal-card--photo .reveal-card__body {
+  position: relative;
+  z-index: 1;
+  padding: 22px;
+}
+
+.reveal-card__bubble-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.reveal-card__bubble {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+}
+.reveal-card__bubble svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.reveal-card__bubble .ring {
+  fill: none;
+  stroke: rgba(247,246,242,0.55);
+  stroke-width: 1.6;
+  transition: stroke var(--dur-slow) ease;
+}
+.reveal-card--on-paper .reveal-card__bubble .ring { stroke: rgba(16,19,26,0.4); }
+.reveal-card__bubble .fill {
+  fill: var(--mustard);
+  transform-origin: center;
+  transform: scale(0);
+  transition: transform .38s var(--ease-bubble);
+}
+.reveal-card:hover .reveal-card__bubble .fill,
+.reveal-card:focus-visible .reveal-card__bubble .fill,
+.reveal-card.is-expanded .reveal-card__bubble .fill {
+  transform: scale(1);
+}
+.reveal-card:hover .reveal-card__bubble .ring,
+.reveal-card:focus-visible .reveal-card__bubble .ring,
+.reveal-card.is-expanded .reveal-card__bubble .ring {
+  stroke: var(--mustard);
+}
+
+.reveal-card__letter {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  transition: color var(--dur-fast) ease;
+}
+.reveal-card:hover .reveal-card__letter,
+.reveal-card:focus-visible .reveal-card__letter,
+.reveal-card.is-expanded .reveal-card__letter {
+  color: var(--white);
+}
+.reveal-card--on-paper:hover .reveal-card__letter,
+.reveal-card--on-paper:focus-visible .reveal-card__letter,
+.reveal-card--on-paper.is-expanded .reveal-card__letter {
+  color: var(--cobalt-deep);
+}
+
+.reveal-card__title { margin: 0; }
+
+.reveal-card__detail {
+  margin: 0;
+  color: var(--text-dim);
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height var(--dur-slow) ease,
+              opacity var(--dur-fast) ease .05s,
+              margin var(--dur-slow) ease;
+}
+.reveal-card:hover .reveal-card__detail,
+.reveal-card:focus-visible .reveal-card__detail,
+.reveal-card.is-expanded .reveal-card__detail {
+  max-height: 220px;
+  opacity: 1;
+  margin-top: 10px;
+}
+
+.reveal-card__meta {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mustard);
+  margin-top: 10px;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity var(--dur-fast) ease .08s, transform var(--dur-fast) ease .08s;
+}
+.reveal-card:hover .reveal-card__meta,
+.reveal-card:focus-visible .reveal-card__meta,
+.reveal-card.is-expanded .reveal-card__meta {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Touch devices: no hover, so cards render expanded at/under 820px by
+   default (CLAUDE.md Section 4). JS additionally supports tap-to-expand /
+   tap-to-navigate above that width on touch hardware — see site.js. */
+@media (max-width: 820px) {
+  .reveal-card__detail {
+    max-height: 220px;
+    opacity: 1;
+    margin-top: 10px;
+  }
+  .reveal-card__bubble .fill { transform: scale(1); }
+  .reveal-card__bubble .ring { stroke: var(--mustard); }
+  .reveal-card__meta { opacity: 1; transform: translateY(0); }
+}
+
+/* -----------------------------------------------------------------------
+   8. HEADER / NAV
+   Sits on paper background on interior pages; on Landing it overlays
+   directly on the cobalt hero (page adds `.site-header--on-cobalt`).
+   ----------------------------------------------------------------------- */
+.site-header {
+  position: relative;
+  z-index: var(--z-nav-dropdown);
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+.site-header--on-cobalt {
+  background: transparent;
+  border-bottom-color: rgba(247,246,242,0.18);
+}
+.site-header--on-cobalt .site-nav a,
+.site-header--on-cobalt .site-nav button,
+.site-header--on-cobalt .wordmark {
+  color: var(--white);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  min-height: var(--header-height);
+}
+
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.wordmark img { height: 34px; width: auto; }
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+}
+.site-nav__list {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.site-nav__list a,
+.site-nav__start > button {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.94rem;
+  color: var(--ink);
+  padding: 6px 2px;
+  border-bottom: 2px solid transparent;
+  transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.site-nav__list a:hover,
+.site-nav__start > button:hover {
+  border-bottom-color: var(--mustard);
+}
+.site-nav__list a[aria-current="page"] {
+  border-bottom-color: var(--cobalt);
+}
+
+.site-nav__start {
+  position: relative;
+}
+.site-nav__start > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.site-nav__start > button .chevron {
+  width: 9px; height: 9px;
+  transition: transform var(--dur-fast) var(--ease);
+}
+.site-nav__start[data-open="true"] > button .chevron { transform: rotate(180deg); }
+
+.site-nav__dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  min-width: 180px;
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 28px rgba(16,19,26,0.12);
+  padding: 8px;
+  z-index: var(--z-nav-dropdown);
+}
+.site-nav__dropdown { display: none; } /* fail closed: hidden unless explicitly opened */
+.site-nav__start[data-open="true"] .site-nav__dropdown { display: block; }
+.site-nav__dropdown a {
+  display: block;
+  padding: 9px 12px;
+  border-radius: var(--radius);
+  color: var(--ink);
+  border-bottom: none;
+  font-size: 0.92rem;
+}
+.site-nav__dropdown a:hover,
+.site-nav__dropdown a:focus-visible {
+  background: var(--paper);
+  color: var(--cobalt-deep);
+}
+
+/* Mobile menu toggle */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+}
+.nav-toggle span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: currentColor;
+  transition: transform var(--dur-fast) var(--ease), opacity var(--dur-fast) var(--ease);
+}
+.site-header--on-cobalt .nav-toggle { color: var(--white); }
+.nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+@media (max-width: 1024px) {
+  .site-nav__list { gap: var(--sp-2); }
+  .site-nav__list a, .site-nav__start > button { font-size: 0.88rem; }
+}
+
+@media (max-width: 820px) {
+  .nav-toggle { display: flex; }
+  .site-nav { position: static; }
+  .site-nav__list,
+  .site-nav__cta { display: none; }
+
+  .mobile-nav {
+    position: fixed;
+    inset: 0;
+    top: var(--header-height);
+    z-index: var(--z-mobile-menu);
+    background: var(--paper);
+    padding: var(--sp-4) var(--gutter);
+    overflow-y: auto;
+    transform: translateX(100%);
+    transition: transform var(--dur-slow) var(--ease);
+  }
+  .mobile-nav[data-open="true"] { transform: translateX(0); }
+  .mobile-nav ul { list-style: none; margin: 0; padding: 0; }
+  .mobile-nav li { border-bottom: 1px solid var(--rule); }
+  .mobile-nav a, .mobile-nav .mobile-nav__sublabel {
+    display: block;
+    padding: var(--sp-2) 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--ink);
+  }
+  .mobile-nav .mobile-nav__sub { padding-left: var(--sp-2); }
+  .mobile-nav .mobile-nav__sub a {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 1rem;
+    padding: var(--sp-1) 0;
+  }
+}
+@media (min-width: 821px) {
+  .mobile-nav { display: none; }
+}
+
+/* -----------------------------------------------------------------------
+   9. GLOBAL SPOTLIGHT STRIP — launch-critical mechanism, ships empty.
+   See site.js SPOTLIGHT config. Reuses the cobalt-block pattern. Two
+   concurrent items render compact/paired; renders nothing when empty
+   (no DOM injected — see site.js), so there is no empty-state CSS needed.
+   ----------------------------------------------------------------------- */
+.spotlight-strip {
+  display: grid;
+  gap: 1px;
+  background: var(--cobalt-deep);
+}
+.spotlight-strip[data-count="2"] {
+  grid-template-columns: 1fr 1fr;
+}
+@media (max-width: 560px) {
+  .spotlight-strip[data-count="2"] { grid-template-columns: 1fr; }
+}
+.spotlight-item {
+  display: block;
+  background: linear-gradient(135deg, var(--cobalt) 0%, var(--cobalt-deep) 100%);
+  color: var(--white);
+  padding: 14px var(--gutter);
+  transition: background var(--dur-fast) var(--ease);
+}
+.spotlight-item:hover,
+.spotlight-item:focus-visible {
+  background: var(--cobalt-deep);
+}
+.spotlight-item__label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mustard);
+  margin-bottom: 4px;
+}
+.spotlight-item__headline {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--white);
+}
+
+/* -----------------------------------------------------------------------
+   10. FOOTER & NEWSLETTER
+   ----------------------------------------------------------------------- */
+.newsletter-block {
+  background: var(--white);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: var(--sp-5) 0;
+}
+.newsletter-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  flex-wrap: wrap;
+}
+.newsletter-copy { max-width: 46ch; }
+.newsletter-copy .t-h3 { margin-bottom: 6px; }
+.newsletter-copy .t-small { color: rgba(16,19,26,0.62); }
+.newsletter-form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.newsletter-form input[type="email"] {
+  font: inherit;
+  font-size: 0.94rem;
+  padding: 12px 14px;
+  min-width: 240px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+}
+.newsletter-form input[type="email"]::placeholder { color: rgba(16,19,26,0.45); }
+.newsletter-form input[type="email"]:focus-visible { outline: 2px solid var(--mustard); outline-offset: 2px; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.94rem;
+  padding: 12px 22px;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--paper);
+  border: 1px solid var(--ink);
+  transition: background var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+.btn:hover { background: var(--cobalt-deep); border-color: var(--cobalt-deep); }
+.btn:active { transform: scale(0.97); }
+.btn--mustard { background: var(--mustard); border-color: var(--mustard); color: var(--ink); }
+.btn--mustard:hover { background: var(--mustard-deep); border-color: var(--mustard-deep); }
+.btn--outline { background: transparent; color: var(--ink); border-color: var(--rule-strong); }
+.btn--outline:hover { border-color: var(--ink); background: transparent; }
+.cobalt-block .btn--outline { color: var(--white); border-color: rgba(247,246,242,0.5); }
+.cobalt-block .btn--outline:hover { border-color: var(--white); }
+
+@media (max-width: 560px) {
+  .newsletter-form { width: 100%; }
+  .newsletter-form input[type="email"] { flex: 1 1 auto; min-width: 0; }
+}
+
+.site-footer {
+  background: var(--paper);
+  padding: var(--sp-6) 0 var(--sp-4);
+}
+/* Landing omits the link-column block entirely; only the newsletter above
+   it renders there — see /_template and index.html. */
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(2, 1fr) 1.2fr;
+  gap: var(--sp-4);
+  padding-bottom: var(--sp-5);
+  border-bottom: 1px solid var(--rule);
+}
+@media (max-width: 820px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .footer-grid { grid-template-columns: 1fr; gap: var(--sp-3); }
+}
+.footer-col h4 {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(16,19,26,0.5);
+  margin-bottom: var(--sp-2);
+}
+.footer-col ul { list-style: none; margin: 0; padding: 0; }
+.footer-col li { margin-bottom: 8px; }
+.footer-col a { font-size: 0.92rem; color: var(--ink); }
+.footer-col a:hover { color: var(--cobalt-deep); }
+
+.footer-social {
+  display: flex;
+  gap: var(--sp-2);
+  margin-top: var(--sp-2);
+}
+.footer-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px; height: 34px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  color: var(--ink);
+  transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.footer-social a:hover { border-color: var(--cobalt); color: var(--cobalt-deep); }
+.footer-social svg { width: 16px; height: 16px; }
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  padding-top: var(--sp-3);
+}
+.footer-bottom .t-small { color: rgba(16,19,26,0.55); }
+
+/* -----------------------------------------------------------------------
+   11. SMALL SHARED UTILITIES
+   ----------------------------------------------------------------------- */
+.eyebrow-none { /* marker class only — documents that no eyebrow is intentional */ }
+
+.noindex-banner {
+  background: var(--mustard);
+  color: var(--ink);
+  text-align: center;
+  padding: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
